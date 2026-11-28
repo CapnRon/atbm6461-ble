@@ -38,4 +38,6 @@ Additive module for `thingino/thingino-app`, scoped to **BLE provisioning only**
 * The prototype does not start the MCU's smart-config mode; step 2 is manual
   until the firmware starts it automatically on an unprovisioned boot.
 * Plaintext mode only (devices advertising encryptionType 0).
+* The scanner matches the advertisement (name `AltoBeam` or UUIDs
+  `bbb0/bbb1/ccc0/ddd0`); the provisioning GATT service is `0xFAC1`.
 * This is a prototype for the maintainer review; upstream has no LICENSE yet.

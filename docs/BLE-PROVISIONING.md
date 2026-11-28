@@ -15,6 +15,12 @@ Recovered from `net.ajcloud.septekon` (XAPK 2.0.26072902), class
 The app scans for devices advertising that service (ScanFilter on fac1) and
 parses version/wifiType/encryptionType from the advertisement.
 
+**Advertisement caveat (measured on 1.0.9u1):** while `ble_smart_cfg` runs, the
+advertisement carries the service UUIDs `bbb0`, `bbb1`, `ccc0`, `ddd0` and the
+name `AltoBeam` — *not* `fac1`. The GATT database still contains
+`fac1/fac2/fac3`, so scan by name or by those advertised UUIDs and then use
+`fac1` after connecting (an `fac1` scan filter will not find the device).
+
 ## Entering the mode
 
 `AT+BLE_SMT_START` on the MCU console prints `ble_smart_cfg_startup!` and
