@@ -1,0 +1,22 @@
+# BLE SmartConfig provisioning transcript (ATBM6461, 1.0.9u1)
+# SSID "nighthawk" (9 chars), PSK 10 chars, plaintext mode (encryptionType 0)
+# tool: src/ble_provision.py  (frames from src/ble_smartcfg.py)
+
+tx: 00 01 00 11
+rx: 00 01 00 11 00            <- ack: [flag, seq, 0, type, status 0]
+tx: 01 02 cf 01 09 01 6e 69 67 68 74 68 61 77 6b
+rx: 01 02 00 01 00
+tx: 00 03 00 02               <- password announce
+rx: 00 03 00 02 00
+tx: 01 04 b5 02 0a 00 38 67 72 6a 6a 77 39 37 74 6b
+rx: 01 04 00 02 00
+tx: 01 05 d5 04 02 00 65 6e   <- language "en"
+rx: 01 05 00 04 00
+tx: 01 06 aa 05 02 00 55 53   <- region "US"
+rx: 01 06 00 05 00
+tx: 01 07 00 ee               <- end
+rx: 01 07 00 ee 00
+
+result: AT+WIFI_STATUS -> status:[connect] ssid:[nighthawk]
+        bssid:[a0:04:60:21:64:1e] enctype:WPA_WPA2_PSK
+        persists across cold boot (3/3 pings after power cycle)
