@@ -38,6 +38,15 @@ docs/TRANSCRIPT-ble-provision.txt   captured TX/RX of a successful run
 firmware/                   Septekon 1.0.9u1 and stock 1.0.6u7 bundles + images
 ```
 
+## Android app prototype
+
+`app-prototype/` contains the additive BLE module for
+[`thingino/thingino-app`](https://github.com/thingino/thingino-app):
+`AtbmSmartConfig` (frame builder, verified byte-for-byte against the hardware
+capture), `AtbmBleProvisioner` (scan 0xFAC1/`AltoBeam`, write frames, ack) and a
+minimal `AtbmProvisionActivity`. It builds with `./gradlew assembleDebug` and is
+ready for a phone test; see `app-prototype/README.md`.
+
 ## Verified result
 
 ```
